@@ -5,7 +5,7 @@
     <title>Informe de Indicadores - Unifarmacia</title>
     <style>
         @page {
-            margin: 2.5cm 1.5cm 2cm 1.5cm;
+            margin: 2.7cm 1.5cm 2.5cm 1.5cm;
         }
         body {
             font-family: Arial, Helvetica, sans-serif;
@@ -121,10 +121,10 @@
         }
         footer {
             position: fixed;
-            bottom: -1cm;
+            bottom: -1.4cm;
             left: 0;
             right: 0;
-            height: 0.8cm;
+            height: 1.1cm;
             font-size: 8px;
             color: #A0AEC0;
             border-top: 1px solid #E2E8F0;
@@ -147,7 +147,9 @@
                 <div class="inst-title">Universidad Autónoma de San Luis Potosí</div>
                 <div class="inst-sub">Facultad de Ciencias Químicas · Servicio de Unifarmacia</div>
                 <div class="inst-sub" style="font-size: 8px; color: #718096;">
-                    [Espacio reservado para domicilio oficial del establecimiento]
+                    Av. Manuel Nava No. 6 Zona Universitaria.<br>
+                    Teléfono: 444 826 23 00 Ext. 6323 y 6324 ·
+                    Correo: unifarmacia@cq.uaslp.mx
                 </div>
                 <div class="inst-sub" style="margin-top: 2px;"><strong>INFORME ESTADÍSTICO DE INDICADORES</strong></div>
             </td>
@@ -166,16 +168,36 @@
 </header>
 
 <footer>
-    <table style="width: 100%;">
+    <table style="width: 100%; border-collapse: collapse;">
         <tr>
-            <td>Sistema de Expediente Clínico Farmacéutico · Unifarmacia FCQ UASLP</td>
-            <td style="text-align: right;">
-                Generado por: {{ auth()->user()->nombres ?? 'Usuario' }} {{ auth()->user()->apellido1 ?? '' }} | {{ date('d/m/Y H:i') }}
+            {{-- Izquierda: sistema --}}
+            <td style="width: 35%; text-align: left; vertical-align: middle;">
+                Sistema de Seguimiento Farmacoterapéutico y Farmacovigilancia · Unifarmacia FCQ UASLP
+            </td>
+
+            {{-- Centro: cinta de práctica en cada hoja (solo si no es oficial) --}}
+            <td style="width: 35%; text-align: center; vertical-align: middle;">
+                @if($tipoFormato !== 'oficial')
+                    <div style="font-size: 6.5px; color: #C05621; font-weight: bold; text-transform: uppercase; line-height: 1.2;">
+                        INSTRUMENTO DE PRÁCTICA CLÍNICO-FARMACÉUTICA<br>
+                        USO EXCLUSIVO PARA ACTIVIDADES ACADÉMICAS Y FORMATIVAS DE LA LICENCIATURA Q.F.B.<br>
+                        <em>SIN VALIDEZ SANITARIA OFICIAL · NO REQUIERE FIRMA DEL RESPONSABLE SANITARIO.</em>
+                    </div>
+                @endif
+            </td>
+
+            {{-- Derecha: usuario activo que generó el reporte y fecha --}}
+            <td style="width: 30%; text-align: right; vertical-align: middle;">
+                <div>
+                    Generado por: {{ auth()->user()->nombres ?? 'Usuario' }} {{ auth()->user()->apellido1 ?? '' }}
+                </div>
+                <div>
+                    {{ date('d/m/Y H:i') }}
+                </div>
             </td>
         </tr>
     </table>
 </footer>
-
 <div style="margin-top: 10px;">
     <div class="section-title">1. Resumen de Usuarios y Cobertura</div>
     <table class="kpi-table">
@@ -308,9 +330,9 @@
                     <td class="sig-box">
                         <div class="linea-firma"></div>
                         <strong>
-                            Q.F.B. {{ $responsable ? trim($responsable->nombres . ' ' . $responsable->apellido1 . ' ' . ($responsable->apellido2 ?? '')) : 'Responsable Sanitario' }}
+                            Q.F.B. {{ $responsable ? trim($responsable->nombres . ' ' . $responsable->apellido1 . ' ' . ($responsable->apellido2 ?? '')) : 'Tania Correa López' }}
                         </strong><br>
-                        <span style="font-size: 9px; color: #718096;">Responsable Sanitario · Firma y Cédula Profesional</span>
+                        <span style="font-size: 9px; color: #718096;">Responsable Sanitario · Cédula Profesional: 5064690</span>
                     </td>
                     <td class="sig-box">
                         <div class="recuadro-sello">Sello Físico Oficial</div>
@@ -322,7 +344,7 @@
     @else
         <div class="practica-box">
             <strong>INSTRUMENTO DE PRÁCTICA CLÍNICO-FARMACÉUTICA</strong><br>
-            Uso exclusivo para actividades académicas y formativas de la Licenciatura en Farmacia / Q.F.B.<br>
+            Uso exclusivo para actividades académicas y formativas de la Licenciatura Q.F.B.<br>
             <em>Sin validez sanitaria oficial · No requiere firma del Responsable Sanitario.</em>
         </div>
     @endif
